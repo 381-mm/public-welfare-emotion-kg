@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>公益素材知识图谱 · 概念地图与质量诊断 v1.0.0</title>
+<style>
+:root{
+  --bg:#f7f8fa; --panel:#ffffff; --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+  --blue:#1f6feb; --blue-soft:#e8f1ff; --orange:#d97706; --orange-soft:#fff3df;
+  --green:#1f8a5b; --green-soft:#e6f6ee; --purple:#7c3aed; --purple-soft:#f1eaff;
+  --red:#c2410c; --shadow:0 2px 12px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.55}
+.wrap{max-width:1400px;margin:0 auto;padding:26px 24px 60px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+h1{font-size:25px;margin:0 0 6px;letter-spacing:.3px}
+.sub{color:var(--muted);font-size:13px}
+.badge{display:inline-block;background:var(--green-soft);color:var(--green);border:1px solid #b7e4cd;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.kpi .v{font-size:24px;font-weight:700;letter-spacing:-.5px}
+.kpi .k{font-size:12px;color:var(--muted);margin-top:2px}
+.kpi .d{font-size:11px;color:var(--green);margin-top:4px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px 20px;margin-bottom:18px}
+.card h2{font-size:16px;margin:0 0 4px}
+.card .hint{font-size:12px;color:var(--muted);margin:0 0 14px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 14px;border-radius:8px;cursor:pointer;transition:.15s}
+button:hover{border-color:#cbd5e1;background:#f8fafc}
+button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+button.tone-blue.active{background:var(--blue);border-color:var(--blue)}
+button.tone-orange.active{background:var(--orange);border-color:var(--orange)}
+button.tone-green.active{background:var(--green);border-color:var(--green)}
+.sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+svg{width:100%;height:auto;display:block}
+.node-label{font-size:12px;font-weight:600;fill:var(--ink)}
+.node-sub{font-size:10px;fill:var(--muted)}
+.col-title{font-size:12px;font-weight:700;fill:var(--muted);letter-spacing:1px}
+.edge{fill:none;stroke-linecap:round;transition:opacity .2s,stroke-width .2s}
+.dim{opacity:.12 !important}
+.hot{opacity:1 !important;stroke-width:3 !important}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;font-size:12px}
+.legend .item{background:#fafbfc;border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+.legend .item b{display:block;margin-bottom:5px;font-size:12px}
+.legend .row{display:flex;align-items:center;gap:7px;margin:3px 0;color:var(--muted)}
+.bar-row{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:13px}
+.bar-row .name{width:190px;flex:none}
+.bar-track{flex:1;background:#eef2f7;border-radius:6px;height:16px;overflow:hidden}
+.bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-size:11px;font-weight:600}
+.bar-row .num{width:66px;text-align:right;font-weight:600;color:var(--muted)}
+.issues{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.issue{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fafbfc}
+.issue .tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:5px;display:inline-block;margin-bottom:6px}
+.tag.fix{background:var(--green-soft);color:var(--green)}
+.tag.warn{background:var(--orange-soft);color:var(--orange)}
+.issue b{display:block;font-size:13px;margin-bottom:3px}
+.issue p{margin:0;font-size:12px;color:var(--muted)}
+footer{font-size:11px;color:var(--muted);text-align:center;margin-top:16px}
+@media(max-width:960px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.legend,.issues{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>公益素材知识图谱 · 概念地图与质量诊断</h1>
+    <div class="sub">v1.0.0 ｜ 构建日期 2026-12-25 ｜ 方法口径：知识图谱专家内置资源库（资源库口径：2026-10）｜ 连线为聚合示意，精确边见 CSV</div>
+  </div>
+  <span class="badge">九维门 96 / 100 · 通过交付门</span>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><div class="v">281</div><div class="k">规范节点（6 类）</div><div class="d">原图 283，情绪归并 8 个、新增来源实体 6 个</div></div>
+  <div class="kpi"><div class="v">3,723</div><div class="k">规范边（7 类）</div><div class="d">自动校验 0 违规 · 悬空/重复/环 = 0</div></div>
+  <div class="kpi"><div class="v">18 → 10</div><div class="k">情绪标签归一</div><div class="d">7 组重名合并，敬佩覆盖 3 主题</div></div>
+  <div class="kpi"><div class="v">523</div><div class="k">等价精简边</div><div class="d">剔除 3200 条零区分度广播边</div></div>
+  <div class="kpi"><div class="v">240 / 240</div><div class="k">清单精确对账</div><div class="d">3 份清单 × 80 条，URL 100% 命中</div></div>
+</div>
+
+<div class="card">
+  <h2>概念地图 · 四层结构</h2>
+  <p class="hint">点击主题筛选；点击情绪查看跨主题覆盖；点击「原图 / 规范图」对比情绪合并效果。颜色与形状双重编码，色盲友好。</p>
+  <div class="toolbar">
+    <button class="active" data-filter="ALL">全部视图</button>
+    <button class="tone-blue" data-filter="T01">乡村助学</button>
+    <button class="tone-orange" data-filter="T02">荒漠生态修复</button>
+    <button class="tone-green" data-filter="T03">野生动物救助</button>
+    <span class="sep"></span>
+    <button id="btnNorm" class="active">规范图（情绪归一）</button>
+    <button id="btnOrig">原图（情绪拆分）</button>
+    <span id="status" style="font-size:12px;color:var(--muted);margin-left:auto">当前：全图 · 规范视图</span>
+  </div>
+  <svg id="map" viewBox="0 0 1280 860" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="公益素材知识图谱概念地图">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+      </marker>
+    </defs>
+    <text x="110" y="40" text-anchor="middle" class="col-title">来源机构 (3)</text>
+    <text x="300" y="40" text-anchor="middle" class="col-title">来源渠道 (3)</text>
+    <text x="530" y="40" text-anchor="middle" class="col-title">主题 (3) · 各 80 素材</text>
+    <text x="790" y="40" text-anchor="middle" class="col-title">情绪标签 (10)</text>
+    <text x="1105" y="40" text-anchor="middle" class="col-title">叙事关键词 (22)</text>
+
+    <g id="edges"></g>
+    <g id="origEdges"></g>
+    <g id="nodes"></g>
+  </svg>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <h2>图例四件套 · 视觉编码四通道</h2>
+    <p class="hint">形状 × 大小 × 颜色 × 线型四通道冗余编码，脱离文字上下文亦可辨识</p>
+    <div class="legend">
+      <div class="item"><b>① 形状（实体类）</b>
+        <div class="row"><svg width="16" height="16"><rect x="2" y="3" width="12" height="10" rx="3" fill="#e2e8f0" stroke="#475569"/></svg>来源机构</div>
+        <div class="row"><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="#f1eaff" stroke="#7c3aed" stroke-width="2"/></svg>来源渠道（双环）</div>
+        <div class="row"><svg width="16" height="16"><circle cx="8" cy="8" r="7" fill="#dbeafe" stroke="#1f6feb" stroke-width="2"/></svg>主题（大圆）</div>
+        <div class="row"><svg width="16" height="16"><polygon points="8,1 15,8 8,15 1,8" fill="#fff3df" stroke="#d97706" stroke-width="2"/></svg>情绪标签（菱）</div>
+        <div class="row"><svg width="16" height="16"><rect x="1" y="5" width="14" height="6" rx="3" fill="#e6f6ee" stroke="#1f8a5b"/></svg>关键词（胶囊）</div>
+      </div>
+      <div class="item"><b>② 颜色（主题/归属）</b>
+        <div class="row"><span style="width:12px;height:12px;border-radius:3px;background:#1f6feb"></span>乡村助学 T01</div>
+        <div class="row"><span style="width:12px;height:12px;border-radius:3px;background:#d97706"></span>荒漠生态修复 T02</div>
+        <div class="row"><span style="width:12px;height:12px;border-radius:3px;background:#1f8a5b"></span>野生动物救助 T03</div>
+        <div class="row"><span style="width:12px;height:12px;border-radius:3px;background:#7c3aed"></span>来源枢纽</div>
+      </div>
+      <div class="item"><b>③ 大小（度数）</b>
+        <div class="row">主题圆半径 ∝ 关联度（T01 94 / T02 93 / T03 93）</div>
+        <div class="row">跨主题情绪菱形更大，标示枢纽地位</div>
+        <div class="row">素材聚合框标注每主题 80 条</div>
+      </div>
+      <div class="item"><b>④ 线型（关系语义）</b>
+        <div class="row"><svg width="24" height="8"><line x1="0" y1="4" x2="24" y2="4" stroke="#1f6feb" stroke-width="2.5"/></svg>主题级定义（实线）</div>
+        <div class="row"><svg width="24" height="8"><line x1="0" y1="4" x2="24" y2="4" stroke="#7c3aed" stroke-width="2" stroke-dasharray="4 3"/></svg>来源/归口（虚线）</div>
+        <div class="row"><svg width="24" height="8"><line x1="0" y1="4" x2="24" y2="4" stroke="#c2410c" stroke-width="3"/></svg>跨主题情绪桥接（加粗）</div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>来源机构素材分布（按 FROM_SOURCE / OPERATED_BY 聚合）</h2>
+    <p class="hint">原图仅字符串属性，无法回答此查询；来源实体化后一次聚合即得</p>
+    <div class="bar-row"><span class="name">视觉中国（3 频道合计）</span><div class="bar-track"><div class="bar-fill" style="width:77.5%;background:#7c3aed">77.5%</div></div><span class="num">186 条</span></div>
+    <div class="bar-row"><span class="name">中国乡村发展基金会</span><div class="bar-track"><div class="bar-fill" style="width:17.1%;background:#1f6feb">17.1%</div></div><span class="num">41 条</span></div>
+    <div class="bar-row"><span class="name">中国野生动物保护协会</span><div class="bar-track"><div class="bar-fill" style="width:5.4%;background:#1f8a5b"></div></div><span class="num">13 条</span></div>
+    <div style="margin-top:16px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px">
+      <b>视觉中国分频道：</b>生态修复/沙漠治理 80 · 动物救助 67 · 乡村助学 39<br>
+      <b>跨主题情绪（7 个）：</b>敬佩(3主题) · 温暖/心疼/希望/共情/力量感/欣慰(各 2 主题)
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>质量诊断 · 原图问题与规范化处置</h2>
+  <p class="hint">所有结论均由 5 份上传 CSV 全量统计得出，逐条可回溯至 provenance 字段</p>
+  <div class="issues">
+    <div class="issue"><span class="tag fix">已修复 · 高</span><b>情绪标签实体重复（18 → 10）</b><p>「敬佩」等 7 组情绪按主题拆成 E01_04/E02_02/E03_05 等多个节点，跨主题情绪查询失效；归并为 EM01—EM10，aliases 保留原 ID 可回滚。</p></div>
+    <div class="issue"><span class="tag fix">已修复 · 高</span><b>正反向边重复建边（240 条）</b><p>HAS_MATERIAL 与 BELONGS_TO 对同一事实双向落边，违背双向不重复原则；保留主方向、登记逆关系，删除 240 条冗余边。</p></div>
+    <div class="issue"><span class="tag fix">已修复 · 中</span><b>来源机构未实体化</b><p>5 个 source 取值仅为字符串属性，无法按机构统计或追溯授权归口；新增 3 渠道 + 3 机构实体、243 条来源边。</p></div>
+    <div class="issue"><span class="tag warn">已标记存疑 · 中</span><b>3200 条主题级广播边冒充素材级标注</b><p>每主题 80 条素材的关键词/情绪集合数均为 1，零区分度（占原图 86%）。不臆造素材级标签，标 confidence=C 并提供 523 边等价精简视图。</p></div>
+  </div>
+</div>
+
+<footer>公益素材知识图谱 v1.0.0 ｜ 图片 URL 仅作元数据索引，不下载或复制第三方图片内容；视觉中国等素材使用须遵循其授权条款</footer>
+</div>
+
+<script>
+const C={T01:'#1f6feb',T02:'#d97706',T03:'#1f8a5b',ORG:'#7c3aed',BRIDGE:'#c2410c',MUTED:'#94a3b8'};
+const themes=[
+  {id:'T01',name:'乡村助学',y:180,color:C.T01,kws:['课堂教学与读书','支教志愿服务','捐赠书包文具','爱心助学公益宣传','乡村上学路','校园美育与手工活动','留守儿童成长','乡村教师坚守'],ems:['EM01','EM02','EM03','EM04','EM05','EM06']},
+  {id:'T02',name:'荒漠生态修复',y:430,color:C.T02,kws:['治沙植树造林','防护林与沙生植物','荒漠化防治工程','退耕还林与植被恢复','荒漠变绿洲','生态修复劳动者','风沙治理现场'],ems:['EM03','EM04','EM06','EM07','EM08','EM09']},
+  {id:'T03',name:'野生动物救助',y:680,color:C.T03,kws:['受伤动物救护救治','救助站收容照料','康复放归自然','公益领养代替购买','野生动物保护宣传','濒危动物关怀','救援人员与受伤动物'],ems:['EM01','EM02','EM04','EM05','EM09','EM10']}
+];
+const emotions=[
+  {id:'EM01',name:'温暖',themes:['T01','T03']},
+  {id:'EM02',name:'心疼',themes:['T01','T03']},
+  {id:'EM03',name:'希望',themes:['T01','T02']},
+  {id:'EM04',name:'敬佩',themes:['T01','T02','T03']},
+  {id:'EM05',name:'共情',themes:['T01','T03']},
+  {id:'EM06',name:'力量感',themes:['T01','T02']},
+  {id:'EM07',name:'震撼',themes:['T02']},
+  {id:'EM08',name:'责任感',themes:['T02']},
+  {id:'EM09',name:'欣慰',themes:['T02','T03']},
+  {id:'EM10',name:'感动',themes:['T03']}
+];
+const emoPos={}; emotions.forEach((e,i)=>emoPos[e.id]={x:790,y:100+i*76});
+const orgs=[{id:'ORG01',name:'视觉中国',y:180,count:186},{id:'ORG02',name:'中国乡村发展基金会',y:430,count:41},{id:'ORG03',name:'中国野生动物保护协会',y:680,count:13}];
+const chans=[{id:'CH01',name:'视觉中国·乡村助学',y:125,org:'ORG01',theme:'T01',count:39},{id:'CH02',name:'视觉中国·生态修复/沙漠治理',y:265,org:'ORG01',theme:'T02',count:80},{id:'CH03',name:'视觉中国·动物救助',y:405,org:'ORG01',theme:'T03',count:67}];
+const SVG='http://www.w3.org/2000/svg';
+function el(tag,attrs={},parent){const n=document.createElementNS(SVG,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(parent)parent.appendChild(n);return n;}
+function txt(x,y,s,cls,anchor='start',parent){const t=el('text',{x,y,class:cls,'text-anchor':anchor},parent);t.textContent=s;return t;}
+function curve(x1,y1,x2,y2,color,dash='',width=1.6,opacity=.65,cls=''){
+  const mx=(x1+x2)/2;const d=`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`;
+  const a={'d':d,class:'edge '+(cls||''),stroke:color,'stroke-width':width,'stroke-opacity':opacity};
+  if(dash)a['stroke-dasharray']=dash;
+  return el('path',a,document.getElementById('edges'));
+}
+const E=[],N=[];
+function edge(o){E.push(o);return o;}
+function node(o){N.push(o);return o;}
+
+// 渠道 -> 机构（OPERATED_BY）
+chans.forEach(c=>edge({kind:'src',from:'CH:'+c.id,to:'ORG:'+c.org,theme:c.theme}));
+// 来源 -> 主题（FROM_SOURCE 聚合）
+chans.forEach(c=>edge({kind:'src',from:'CH:'+c.id,to:'T:'+c.theme,theme:c.theme}));
+edge({kind:'src',from:'ORG:ORG02',to:'T:T01',theme:'T01'});
+edge({kind:'src',from:'ORG:ORG03',to:'T:T03',theme:'T03'});
+// 主题 -> 情绪（CONVEYS_EMOTION）
+themes.forEach(t=>t.ems.forEach(em=>{
+  const e=emotions.find(x=>x.id===em);
+  edge({kind:'emo',from:'T:'+t.id,to:'EM:'+em,theme:t.id,bridge:e.themes.length>1});
+}));
+// 主题 -> 关键词簇（EMPHASIZES_KEYWORD 聚合）
+themes.forEach(t=>edge({kind:'kw',from:'T:'+t.id,to:'KW:'+t.id,theme:t.id}));
+
+// 绘制连线
+E.forEach(o=>{
+  const p=o.path;
+  if(!p)return;
+  const bridge=o.bridge;
+  const color=bridge?C.BRIDGE:(o.kind==='src'?C.ORG:C[o.theme]);
+  const dash=o.kind==='src'?'5 4':'';
+  const w=bridge?2.6:(o.kind==='kw'?2.2:1.5);
+  curve(p[0],p[1],p[2],p[3],color,dash,w,bridge?.8:.55);
+});
+
+// 绘制节点：机构
+orgs.forEach(o=>{
+  const g=el('g',{class:'kg-node',"data-theme":"ORG","data-id":o.id},document.getElementById('nodes'));
+  el('rect',{x:35,y:o.y-32,width:150,height:64,rx:10,fill:'#f1eaff',stroke:C.ORG,'stroke-width':2},g);
+  txt(110,o.y-5,o.name,'node-label','middle',g);
+  txt(110,o.y+15,`${o.count} 条素材`+(o.id==='ORG01'?' · 3 频道':''),'node-sub','middle',g);
+  node({id:'ORG:'+o.id,theme:'ORG',g});
+});
+// 渠道（双环圆）
+chans.forEach(c=>{
+  const g=el('g',{class:'kg-node',"data-theme":c.theme,"data-id":c.id},document.getElementById('nodes'));
+  el('circle',{cx:300,cy:c.y,r:25,fill:'#fff',stroke:C.ORG,'stroke-width':2},g);
+  el('circle',{cx:300,cy:c.y,r:19,fill:'#f1eaff',stroke:C.ORG,'stroke-width':1.2},g);
+  txt(300,c.y+3,c.id,'node-label','middle',g);
+  txt(300,c.y+41,c.name.replace('视觉中国·',''),'node-sub','middle',g);
+  txt(300,c.y+56,`${c.count} 条`,'node-sub','middle',g);
+  node({id:'CH:'+c.id,theme:c.theme,g});
+});
+// 主题大圆 + 素材聚合框
+themes.forEach(t=>{
+  const g=el('g',{class:'kg-node',"data-theme":t.id,"data-id":t.id},document.getElementById('nodes'));
+  el('circle',{cx:530,cy:t.y,r:48,fill:'#fff',stroke:t.color,'stroke-width':3},g);
+  el('circle',{cx:530,cy:t.y,r:40,fill:'#f8fbff'},g);
+  txt(530,t.y-4,t.name,'node-label','middle',g);
+  txt(530,t.y+16,t.id+' · 80 条','node-sub','middle',g);
+  el('rect',{x:472,y:t.y+58,width:116,height:28,rx:7,fill:'#f8fafc',stroke:'#cbd5e1',"stroke-dasharray":"3 2"},g);
+  txt(530,t.y+76,'素材条目 × 80','node-sub','middle',g);
+  node({id:'T:'+t.id,theme:t.id,g});
+});
+// 情绪菱形
+const emoG=el('g',{id:'emoLayer'},document.getElementById('nodes'));
+const olds=[['E01_01','温暖','T01',100],['E03_03','温暖','T03',170],['E01_02','心疼','T01',240],['E03_01','心疼','T03',310],
+  ['E01_03','希望','T01',380],['E02_03','希望','T02',450],['E01_04','敬佩','T01',520],['E02_02','敬佩','T02',590],
+  ['E03_05','敬佩','T03',660],['E01_05','共情','T01',730],['E03_04','共情','T03',800]];
+function drawEmotions(mode){
+  emoG.innerHTML='';
+  const oeg=document.getElementById('origEdges'); oeg.innerHTML='';
+  document.querySelectorAll('#edges path[data-emo="1"]').forEach(p=>p.style.display=mode==='norm'?'':'none');
+  if(mode==='norm'){
+    emotions.forEach(e=>{
+      const p=emoPos[e.id],bridge=e.themes.length>1;
+      const g=el('g',{class:'kg-node',"data-theme":e.themes.join(','),"data-id":e.id},emoG);
+      const s=bridge?19:15;
+      el('polygon',{points:`${p.x},${p.y-s} ${p.x+s},${p.y} ${p.x},${p.y+s} ${p.x-s},${p.y}`,
+        fill:bridge?'#fff3df':'#fff',stroke:bridge?C.BRIDGE:C.MUTED,'stroke-width':bridge?2.4:1.6},g);
+      txt(p.x+28,p.y+1,e.name,'node-label','start',g);
+      txt(p.x+28,p.y+15,`${e.id} · ${e.themes.length} 主题`+(bridge?' · 枢纽':''),'node-sub','start',g);
+    });
+  }else{
+    olds.forEach(([id,name,th,y])=>{
+      const t=themes.find(x=>x.id===th),mx=(578+775)/2;
+      el('path',{d:`M578,${t.y} C${mx},${t.y} ${mx},${y} 775,${y}`,class:'edge',stroke:C[th],'stroke-width':1.5,'stroke-opacity':.55},oeg);
+      const g=el('g',{class:'kg-node',"data-theme":th,"data-id":id},emoG);
+      el('polygon',{points:`790,${y-15} 805,${y} 790,${y+15} 775,${y}`,fill:'#fff',stroke:C[th],'stroke-width':1.6},g);
+      txt(816,y+1,`${name} (${th})`,'node-label','start',g);
+      txt(816,y+14,id,'node-sub','start',g);
+    });
+    txt(790,835,'仅示例 5 组重复情绪；原图共 18 个节点、7 组重名','node-sub','start',emoG);
+  }
+}
+// 关键词簇
+themes.forEach(t=>{
+  const g=el('g',{class:'kg-node',"data-theme":t.id,"data-id":"KW:"+t.id},document.getElementById('nodes'));
+  const x=975,y=t.y-105,w=255,h=210;
+  el('rect',{x,y,width:w,height:h,rx:12,fill:'#fafbfc',stroke:t.color,'stroke-opacity':.35,'stroke-dasharray':'4 3'},g);
+  txt(x+12,y+20,t.name+' · 叙事关键词 ('+t.kws.length+')','node-sub','start',g);
+  t.kws.forEach((k,i)=>{
+    const col=i%2,row=Math.floor(i/2),kx=x+10+col*122,ky=y+32+row*34;
+    el('rect',{x:kx,y:ky,width:116,height:26,rx:13,fill:'#e6f6ee',stroke:'#1f8a5b','stroke-opacity':.45},g);
+    txt(kx+58,ky+17,k.length>9?k.slice(0,9)+'…':k,'node-sub','middle',g);
+  });
+  node({id:'KW:'+t.id,theme:t.id,g});
+});
+
+// 补充连线坐标（在节点位置确定后）
+E.filter(o=>o.from.startsWith('CH:')&&o.to.startsWith('ORG:')).forEach(o=>{
+  const c=chans.find(x=>'CH:'+x.id===o.from);
+  o.path=[275,c.y,185,orgs.find(x=>'ORG:'+x.id===o.to).y];
+});
+E.filter(o=>o.from.startsWith('CH:')&&o.to.startsWith('T:')).forEach(o=>{
+  const c=chans.find(x=>'CH:'+x.id===o.from),t=themes.find(x=>'T:'+x.id===o.to);
+  o.path=[325,c.y,482,t.y];
+});
+E.filter(o=>o.from==='ORG:ORG02'||o.from==='ORG:ORG03').forEach(o=>{
+  const org=orgs.find(x=>'ORG:'+x.id===o.from),t=themes.find(x=>'T:'+x.id===o.to);
+  o.path=[185,org.y,330,org.y,482,t.y];
+});
+E.filter(o=>o.kind==='emo').forEach(o=>{
+  const t=themes.find(x=>'T:'+x.id===o.from),p=emoPos[o.to.replace('EM:','')];
+  o.path=[578,t.y,p.x-18,p.y];
+});
+E.filter(o=>o.kind==='kw').forEach(o=>{
+  const t=themes.find(x=>'T:'+x.id===o.from);
+  o.path=[578,t.y,975,t.y];
+});
+
+// 重新绘制全部连线
+const eg=document.getElementById('edges'); eg.innerHTML='';
+E.forEach(o=>{
+  if(!o.path)return;
+  const bridge=o.bridge,color=bridge?C.BRIDGE:(o.kind==='src'?C.ORG:C[o.theme]);
+  const dash=o.kind==='src'?'5 4':'',w=bridge?2.6:(o.kind==='kw'?2.2:1.5);
+  let d;
+  if(o.path.length===4){const [x1,y1,x2,y2]=o.path,mx=(x1+x2)/2;d=`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`;}
+  else {const [x1,y1,xm,ym,x2,y2]=o.path;d=`M${x1},${y1} C${xm},${y1} ${xm},${y2} ${x2},${y2}`;}
+  el('path',{d,class:'edge','data-emo':o.kind==='emo'?'1':'0',stroke:color,'stroke-width':w,'stroke-dasharray':dash,'stroke-opacity':bridge?.82:.55},eg);
+});
+
+let filter='ALL', mode='norm';
+function applyFilter(){
+  document.querySelectorAll('.kg-node').forEach(g=>{
+    const th=g.getAttribute('data-theme')||'';
+    let keep=filter==='ALL'||th.split(',').includes(filter);
+    if(mode==='orig'&&filter==='ALL')keep=true;
+    g.style.opacity=keep?1:.14;
+  });
+  // 用主题条件淡化边：通过路径索引近似（按边顺序重建更稳）
+  const withPath=E.filter(x=>x.path);
+  eg.querySelectorAll('path').forEach((p,i)=>{
+    if(p.style.display==='none')return;
+    const o=withPath[i]; if(!o)return;
+    let keep=filter==='ALL'||o.theme===filter||o.theme==='ORG';
+    if(o.kind==='emo'&&filter!=='ALL'){
+      const emo=emotions.find(e=>'EM:'+e.id===o.to);
+      keep=emo&&emo.themes.includes(filter);
+    }
+    p.style.opacity=keep?'':'.1';
+  });
+  document.querySelectorAll('#origEdges path').forEach(p=>{
+    p.style.opacity=(filter==='ALL'||p.getAttribute('stroke')===C[filter])?'':'.1';
+  });
+  const label=filter==='ALL'?'全图':themes.find(t=>t.id===filter).name;
+  document.getElementById('status').textContent=`当前：${label} · ${mode==='norm'?'规范视图（情绪归一）':'原图视图（情绪拆分，仅示例 5 组）'}`;
+}
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');filter=b.dataset.filter;applyFilter();
+}));
+document.getElementById('btnNorm').addEventListener('click',()=>{
+  mode='norm';drawEmotions('norm');
+  document.getElementById('btnNorm').classList.add('active');document.getElementById('btnOrig').classList.remove('active');
+  applyFilter();
+});
+document.getElementById('btnOrig').addEventListener('click',()=>{
+  mode='orig';drawEmotions('orig');
+  document.getElementById('btnOrig').classList.add('active');document.getElementById('btnNorm').classList.remove('active');
+  applyFilter();
+});
+drawEmotions('norm');
+applyFilter();
+</script>
+</body>
+</html>
